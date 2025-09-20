@@ -14,16 +14,32 @@ export const fetchPokemon = async (name) => {
   }
 };
 
-export const fetchPokemonList = async (limit = 20) => {
+export const fetchPokemonList = async (limit = 20, offset = 0) => {
   try {
-    const response = await fetch(`${BASE_URL}/pokemon?limit=${limit}`);
+    const response = await fetch(`${BASE_URL}/pokemon?limit=${limit}&offset=${offset}`);
     if (!response.ok) {
       throw new Error('Failed to fetch Pokemon list');
     }
     const data = await response.json();
-    return data.results;
+    return {
+      results: data.results,
+      next: data.next,
+      previous: data.previous,
+      count: data.count
+    };
   } catch (error) {
     console.error('Error fetching Pokemon list:', error);
+    throw error;
+  }
+};
+
+export const fetchPokemonDetails = async (pokemonList) => {
+  try {
+    const promises = pokemonList.map(pokemon => fetchPokemon(pokemon.name));
+    const results = await Promise.all(promises);
+    return results;
+  } catch (error) {
+    console.error('Error fetching Pokemon details:', error);
     throw error;
   }
 };

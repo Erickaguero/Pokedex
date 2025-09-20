@@ -57,11 +57,11 @@ const SearchBar = ({ onSearch }) => {
           value={query}
           onChange={handleInputChange}
           placeholder="Ingresa el nombre de tu Pokemón..."
-          className="w-full px-4 sm:px-8 py-4 sm:py-6 pr-20 sm:pr-24 border-2 border-prussian-blue rounded-2xl focus:outline-none focus:border-orange-wheel focus:ring-4 focus:ring-orange-wheel/30 bg-vanilla text-prussian-blue placeholder-prussian-blue/50 transition-all duration-300 ease-in-out transform hover:scale-[1.02] focus:scale-[1.02] animate-search-glow text-lg sm:text-xl font-medium"
+          className="w-full px-8 py-6 pr-24 border-2 border-prussian-blue rounded-2xl focus:outline-none focus:border-orange-wheel focus:ring-4 focus:ring-orange-wheel/30 bg-vanilla text-prussian-blue placeholder-prussian-blue/50 transition-all duration-300 ease-in-out transform hover:scale-[1.02] focus:scale-[1.02] animate-search-glow text-xl font-medium"
         />
         <button
           type="submit"
-          className="absolute right-2 sm:right-3 top-1/2 transform -translate-y-1/2 px-4 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-fire-engine-red to-orange-wheel text-vanilla rounded-xl hover:from-orange-wheel hover:to-xanthous hover:scale-105 hover:shadow-xl active:scale-95 transition-all duration-300 ease-in-out font-bold transform animate-button-pulse text-sm sm:text-base uppercase tracking-wide"
+          className="absolute right-3 top-1/2 transform -translate-y-1/2 px-8 py-4 bg-gradient-to-r from-fire-engine-red to-orange-wheel text-vanilla rounded-xl hover:from-orange-wheel hover:to-xanthous hover:scale-105 hover:shadow-xl active:scale-95 transition-all duration-300 ease-in-out font-bold transform animate-button-pulse text-base uppercase tracking-wide"
         >
           <div className="flex items-center gap-2">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -76,7 +76,7 @@ const SearchBar = ({ onSearch }) => {
               <li
                 key={index}
                 onClick={() => handleSuggestionClick(suggestion)}
-                className="px-4 sm:px-8 py-3 hover:bg-orange-wheel/20 cursor-pointer transition-colors duration-200 capitalize text-sm sm:text-base"
+                className="px-8 py-3 hover:bg-orange-wheel/20 cursor-pointer transition-colors duration-200 capitalize"
               >
                 {suggestion}
               </li>
