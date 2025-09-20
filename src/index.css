@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+@theme {
+  --color-prussian-blue: #003049;
+  --color-fire-engine-red: #d62828;
+  --color-orange-wheel: #f77f00;
+  --color-xanthous: #fcbf49;
+  --color-vanilla: #eae2b7;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes smooth-appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stable-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.4);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 8px rgba(214, 40, 40, 0.1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes search-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(214, 40, 40, 0.3), 0 0 10px rgba(247, 127, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(214, 40, 40, 0.6), 0 0 30px rgba(247, 127, 0, 0.4), 0 0 40px rgba(252, 191, 73, 0.3);
+  }
+}
+
+@keyframes search-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-2px) scale(1.005) rotate(0.5deg);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.01) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-2px) scale(1.005) rotate(-0.5deg);
+  }
+}
+
+@keyframes search-wave {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  20% {
+    transform: translateY(-3px) scale(1.01) rotate(1deg);
+  }
+  40% {
+    transform: translateY(-1px) scale(1.005) rotate(-0.5deg);
+  }
+  60% {
+    transform: translateY(-5px) scale(1.015) rotate(0.5deg);
+  }
+  80% {
+    transform: translateY(-2px) scale(1.008) rotate(-0.3deg);
+  }
+}
+
+@keyframes button-bounce {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.05) rotate(1deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(0deg);
+  }
+  75% {
+    transform: scale(1.05) rotate(-1deg);
+  }
+}
+
+@keyframes button-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(214, 40, 40, 0.4), 0 0 10px rgba(247, 127, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(214, 40, 40, 0.8), 0 0 25px rgba(247, 127, 0, 0.6), 0 0 35px rgba(252, 191, 73, 0.4);
+  }
+}
+
+@keyframes button-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.7);
+  }
+  50% {
+    transform: scale(1.08) rotate(2deg);
+    box-shadow: 0 0 0 8px rgba(214, 40, 40, 0);
+  }
+}
+
+@keyframes input-focus-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(247, 127, 0, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(247, 127, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(247, 127, 0, 0);
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(214, 40, 40, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(214, 40, 40, 0.6), 0 0 30px rgba(214, 40, 40, 0.4);
+  }
+}
+
+@keyframes title-rainbow {
+  0% {
+    background: linear-gradient(45deg, #d62828, #f77f00, #fcbf49, #eae2b7);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  25% {
+    background: linear-gradient(45deg, #f77f00, #fcbf49, #eae2b7, #d62828);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  50% {
+    background: linear-gradient(45deg, #fcbf49, #eae2b7, #d62828, #f77f00);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  75% {
+    background: linear-gradient(45deg, #eae2b7, #d62828, #f77f00, #fcbf49);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  100% {
+    background: linear-gradient(45deg, #d62828, #f77f00, #fcbf49, #eae2b7);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes title-bounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-8px) scale(1.05);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.1);
+  }
+  75% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes sugeridos-glow {
+  0%, 100% {
+    color: #eae2b7;
+    text-shadow: 
+      0 0 5px rgba(234, 226, 183, 0.5),
+      0 0 10px rgba(234, 226, 183, 0.3),
+      0 0 15px rgba(234, 226, 183, 0.2),
+      0 0 20px rgba(247, 127, 0, 0.4),
+      0 0 30px rgba(214, 40, 40, 0.3);
+  }
+  50% {
+    color: #eae2b7;
+    text-shadow: 
+      0 0 10px rgba(234, 226, 183, 0.8),
+      0 0 20px rgba(234, 226, 183, 0.6),
+      0 0 30px rgba(234, 226, 183, 0.4),
+      0 0 40px rgba(247, 127, 0, 0.6),
+      0 0 50px rgba(214, 40, 40, 0.5),
+      0 0 60px rgba(252, 191, 73, 0.3);
+  }
+}
+
+@keyframes sugeridos-aura {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(234, 226, 183, 0.3),
+      inset 0 0 20px rgba(234, 226, 183, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 40px rgba(234, 226, 183, 0.6),
+      0 0 60px rgba(247, 127, 0, 0.4),
+      0 0 80px rgba(214, 40, 40, 0.3),
+      inset 0 0 30px rgba(234, 226, 183, 0.2);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animate-smooth-appear {
+  animation: smooth-appear 0.4s ease-out;
+}
+
+.animate-stable-fade-in {
+  animation: stable-fade-in 0.6s ease-out;
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-search-glow {
+  animation: search-glow 3s ease-in-out infinite;
+}
+
+.animate-search-float {
+  animation: search-float 4s ease-in-out infinite;
+}
+
+.animate-search-wave {
+  animation: search-wave 5s ease-in-out infinite;
+}
+
+.animate-button-bounce {
+  animation: button-bounce 2s ease-in-out infinite;
+}
+
+.animate-button-glow {
+  animation: button-glow 3s ease-in-out infinite;
+}
+
+.animate-button-pulse {
+  animation: button-pulse 2.5s ease-in-out infinite;
+}
+
+.animate-input-focus-glow {
+  animation: input-focus-glow 1.5s ease-out;
+}
+
+.animate-floating {
+  animation: floating 3s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-title-rainbow {
+  animation: title-rainbow 4s ease-in-out infinite;
+}
+
+.animate-title-bounce {
+  animation: title-bounce 3s ease-in-out infinite;
+}
+
+.animate-sugeridos-glow {
+  animation: sugeridos-glow 3s ease-in-out infinite;
+}
+
+.animate-sugeridos-aura {
+  animation: sugeridos-aura 4s ease-in-out infinite;
+}
+
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbars */
+.hide-scrollbars {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.hide-scrollbars::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
+}
+
+/* Ensure cards have enough space during hover zoom */
+.pokemon-card-container {
+  margin: 4px;
+  will-change: transform;
+}
+
+.pokemon-card-container:hover {
+  margin: 0;
+  transform: scale(1.05) !important;
+}
